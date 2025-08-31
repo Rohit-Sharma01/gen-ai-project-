@@ -1,0 +1,24 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, Arial, sans-serif; background: #0b1220; color: #eef3ff; }
+header, footer { padding: 16px 20px; background: #0e1730; border-bottom: 1px solid #1e2a52; }
+header h1 { margin: 0 0 6px; font-size: 24px; }
+header p { margin: 0; color: #b9c5ff; }
+
+.app main { display: grid; gap: 18px; grid-template-columns: 1.2fr 1fr; padding: 18px; }
+.video-wrap { position: relative; width: 100%; border-radius: 16px; overflow: hidden; background: #121c3b; border: 1px solid #1e2a52; }
+video, canvas { width: 100%; height: auto; display: block; }
+#overlay { position: absolute; inset: 0; }
+
+.status { margin-top: 10px; display: grid; gap: 8px; grid-template-columns: 1fr 1fr 1fr; }
+.status div { background: #0e1730; border: 1px solid #1e2a52; padding: 10px; border-radius: 12px; }
+
+.right .card { background: #0e1730; border: 1px solid #1e2a52; border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+.card h2 { margin: 0 0 10px; font-size: 18px; }
+.teach, .tts, .settings { display: grid; gap: 8px; }
+label { display: flex; align-items: center; gap: 8px; }
+input[type="text"], input[type="number"], select { padding: 6px 8px; border-radius: 8px; border: 1px solid #2a3a78; background: #09112b; color: #e9eeff; }
+button { padding: 8px 10px; border-radius: 10px; border: 1px solid #2a3a78; background: #13204a; color: #e9eeff; cursor: pointer; }
+button:hover { background: #1a2a63; }
+.samples { display: grid; gap: 6px; margin-top: 8px; font-size: 14px; color: #c8d3ff; }
+
+footer { border-top: 1px solid #1e2a52; color: #9fb1ff; text-align: center; }

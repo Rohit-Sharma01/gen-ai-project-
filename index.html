@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sign Language Assist</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- TensorFlow.js core + webgl backend -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-core@4.21.0/dist/tf-core.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-webgl@4.21.0/dist/tf-backend-webgl.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-converter@4.21.0/dist/tf-converter.min.js"></script>
+
+  <!-- Models -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/handpose@0.0.7/dist/handpose.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/knn-classifier@1.2.2/dist/knn-classifier.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Sign Language Assist</h1>
+      <p>For non-verbal users: live hand sign recognition, hand gestures, and object-in-hand detection with voice output.</p>
+    </header>
+
+    <main>
+      <section class="left">
+        <div class="video-wrap">
+          <video id="video" autoplay playsinline></video>
+          <canvas id="overlay"></canvas>
+        </div>
+
+        <div class="status">
+          <div>
+            <strong>Sign/Gesture:</strong>
+            <span id="prediction">—</span>
+            <small id="confidence"></small>
+          </div>
+          <div>
+            <strong>Object in hand:</strong>
+            <span id="object">—</span>
+          </div>
+          <div>
+            <strong>Frames:</strong>
+            <span id="fps">0</span> fps
+          </div>
+        </div>
+      </section>
+
+      <section class="right">
+        <div class="card">
+          <h2>Quick Start</h2>
+          <ol>
+            <li>Allow camera access.</li>
+            <li>Hold up your hand. Add a few samples for built-in labels (or your own).</li>
+            <li>Click <em>Speak on Change</em> to hear results aloud.</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h2>Teach Gestures (KNN)</h2>
+          <div class="teach">
+            <label>
+              Label:
+              <input id="labelInput" placeholder="Hello / Yes / Custom" />
+            </label>
+            <button id="addSample">➕ Add Sample</button>
+            <button id="clearLabel">🧹 Clear Label</button>
+            <button id="clearAll">🗑️ Clear All</button>
+          </div>
+          <div id="samplesList" class="samples"></div>
+        </div>
+
+        <div class="card">
+          <h2>Voice Assistance</h2>
+          <div class="tts">
+            <label>
+              <input type="checkbox" id="speakToggle" />
+              Speak on Change
+            </label>
+            <label>
+              Voice:
+              <select id="voiceSelect"></select>
+            </label>
+            <label>
+              Rate: <input type="range" id="rate" min="0.5" max="1.5" step="0.1" value="1" />
+            </label>
+            <label>
+              Pitch: <input type="range" id="pitch" min="0" max="2" step="0.1" value="1" />
+            </label>
+            <button id="testVoice">🔊 Test</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Settings</h2>
+          <div class="settings">
+            <label>
+              Confidence ≥
+              <input type="number" id="minConf" min="0" max="1" step="0.05" value="0.7" />
+            </label>
+            <label>
+              Object Conf ≥
+              <input type="number" id="minObjConf" min="0" max="1" step="0.05" value="0.6" />
+            </label>
+            <label>
+              Hand Match IoU ≥
+              <input type="number" id="minIou" min="0" max="1" step="0.05" value="0.15" />
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Built-in Gesture Hints</h2>
+          <ul>
+            <li>Open palm (like “stop”) → label as <em>Hello</em></li>
+            <li>Closed fist → label as <em>Stop</em> or <em>Wait</em></li>
+            <li>Thumbs up → label as <em>Yes</em></li>
+            <li>Index & middle (V) → label as <em>Peace</em></li>
+            <li>“I love you” (ASL) → label as <em>ILoveYou</em></li>
+          </ul>
+          <p>You can add your own labels in any language.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <small>Runs on-device with TensorFlow.js. No data leaves your browser.</small>
+    </footer>
+  </div>
+
+  <script src="speech.js"></script>
+  <script src="gestures.js"></script>
+  <script src="objects.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
